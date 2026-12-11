@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const source = fs.readFileSync(new URL('../data/travel.ts', import.meta.url), 'utf8');
+const rawBlock = source.split('const raw:', 2)[1]?.split('\n];', 1)[0] ?? '';
+const imageBlock = source.split('const destinationImages:', 2)[1]?.split('\n};', 1)[0] ?? '';
+const names = [...rawBlock.matchAll(/\["([^"]+)"\s*,\s*"[^"]+"\s*,\s*"[^"]+"/g)].map(m => m[1]);
+const entries = [...imageBlock.matchAll(/^\s*"?([a-z0-9-]+)"?\s*:\s*"([^"]*)"\s*,?\s*$/gm)];
+const images = new Map(entries.map(([, key, url]) => [key, url]));
+const slug = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const missing = names.filter(name => !images.get(slug(name)));
+const urls = names.map(name => images.get(slug(name))).filter(Boolean);
+const duplicateUrls = [...new Set(urls.filter((url, i) => urls.indexOf(url) !== i))];
+console.log(`Destinations: ${names.length}`);
+console.log(`Hero image mappings: ${urls.length}`);
+console.log(`Missing hero images: ${missing.length ? missing.join(', ') : 'none'}`);
+console.log(`Repeated hero image URLs: ${duplicateUrls.length ? duplicateUrls.join(', ') : 'none'}`);
+if (missing.length || duplicateUrls.length) process.exitCode = 1;

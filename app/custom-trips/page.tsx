@@ -1,0 +1,10 @@
+import type {Metadata} from "next";import CategoryLanding from "../../components/CategoryLanding";
+export const metadata:Metadata={title:'Customised Trips & Itineraries | Jetsetr',description:'Plan a customised trip around your interests, dates, pace and budget with Jetsetr.'};
+export default function CustomTrips(){return <CategoryLanding eyebrow="MADE AROUND YOU" title="Your trip." emphasis="Your own way." description="Start with an idea, a destination or simply the feeling you want from your next journey. Choose a travel style and shape the details around you." hero="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85" items={[
+["A multi-stop discovery","Combine cities, landscapes and local experiences into one considered route.","https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1200&q=85"],
+["Slow travel","Stay longer, explore neighbourhoods and leave room for unplanned moments.","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"],
+["Food-led journeys","Build a trip around markets, regional kitchens and memorable meals.","https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"],
+["Nature & outdoors","Bring together mountains, forests, coastlines and time outside.","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"],
+["Culture & heritage","Explore architecture, art, traditions and the stories of a place.","https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=85"],
+["A celebration trip","Plan a special journey for a milestone, reunion or meaningful occasion.","https://images.unsplash.com/photo-1519225421980-888cb4b3b5d4?auto=format&fit=crop&w=1200&q=85"]
+]}/> }
