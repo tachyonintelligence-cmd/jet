@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://www.jetsetr.in/sitemap.xml
+Sitemap: https://www.jetsetrtravel.in/sitemap.xml
